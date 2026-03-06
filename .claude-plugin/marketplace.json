@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nhi-claude-plugin",
+  "description": "NHI Certificate Management Claude Code Plugin",
+  "owner": {
+    "name": "Aeyrix-Inc"
+  },
+  "plugins": [
+    {
+      "name": "nhi",
+      "description": "NHI Certificate Management — interact with your NHI via MCP",
+      "source": "./plugins/nhi",
+      "category": "development",
+      "homepage": "https://github.com/Aeyrix-Inc/nhi-claude-plugin"
+    }
+  ]
+}

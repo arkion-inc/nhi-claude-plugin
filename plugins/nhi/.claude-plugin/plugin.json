@@ -1,0 +1,8 @@
+{
+  "name": "nhi",
+  "version": "1.0.0",
+  "description": "NHI Certificate Management — interact with your NHI via MCP",
+  "author": {
+    "name": "Aeyrix-Inc"
+  }
+}
