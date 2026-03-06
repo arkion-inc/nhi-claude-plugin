@@ -1,0 +1,9 @@
+{
+  "name": "nhi",
+  "version": "1.0.0",
+  "description": "NHI Certificate Management — interact with your NHI via MCP",
+  "mcpServers": ["nhi"],
+  "commands": ["cert-audit", "expiring-certs", "compliance-report"],
+  "agents": ["cert-analyst", "policy-checker"],
+  "skills": ["nhi"]
+}
