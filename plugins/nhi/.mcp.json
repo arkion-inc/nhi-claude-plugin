@@ -2,15 +2,24 @@
   "mcpServers": {
     "nhi": {
       "type": "http",
-      "url": "${input:nhi_endpoint}"
+      "url": "${input:nhi_endpoint}",
+      "headers": {
+        "Authorization": "Bearer ${input:nhi_service_key}"
+      }
     }
   },
   "inputs": [
     {
       "id": "nhi_endpoint",
       "type": "promptString",
-      "description": "NHI MCP endpoint URL (e.g. http://localhost:8000/mcp/<portal_id>)",
+      "description": "NHI MCP endpoint URL (e.g. https://your-domain/mcp/<portal_id>)",
       "default": "http://localhost:8000/mcp/t-karim"
+    },
+    {
+      "id": "nhi_service_key",
+      "type": "promptString",
+      "description": "NHI service key for authentication",
+      "password": true
     }
   ]
 }
