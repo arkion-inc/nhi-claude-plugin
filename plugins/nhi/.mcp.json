@@ -13,7 +13,7 @@
       "id": "nhi_endpoint",
       "type": "promptString",
       "description": "NHI MCP endpoint URL (e.g. https://your-domain/mcp/<portal_id>)",
-      "default": "http://localhost:8000/mcp/t-karim",
+      "default": "https://your-domain/mcp/your-portal-id",
       "password": true
     },
     {

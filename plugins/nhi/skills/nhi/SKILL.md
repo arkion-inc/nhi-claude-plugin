@@ -50,6 +50,14 @@ Run via `bash scripts/aws-cli.sh <command>` in the plugin directory, or ask Clau
 
 All commands accept `--region REGION` and `--profile PROFILE` flags.
 
+### Connection
+
+Use `/connection` to view the current NHI MCP endpoint and API key config from `.mcp.json`.
+
+| Action | Description |
+|--------|-------------|
+| `/connection` | Show endpoint URL, auth type, and default values from `.mcp.json` |
+
 ## Notes
 - Certificate operations go through the `nhi` MCP server.
 - AWS operations run via bash scripts using the local AWS CLI configuration.
