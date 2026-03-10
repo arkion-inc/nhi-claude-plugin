@@ -52,11 +52,13 @@ All commands accept `--region REGION` and `--profile PROFILE` flags.
 
 ### Connection
 
-Use `/connection` to view the current NHI MCP endpoint and API key config from `.mcp.json`.
+Use `/connection` to view, test, or change the current NHI MCP connection.
 
 | Action | Description |
 |--------|-------------|
-| `/connection` | Show endpoint URL, auth type, and default values from `.mcp.json` |
+| `/connection` | Show current endpoint URL, auth type, and defaults from `.mcp.json` |
+| `/connection test` | Verify connectivity by calling `list_realms` via MCP |
+| `/connection change` | Reset cached credentials and switch to a new endpoint or key |
 
 ## Notes
 - Certificate operations go through the `nhi` MCP server.

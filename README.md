@@ -108,6 +108,8 @@ Type any of these directly in Claude Code:
 | `/expiring-certs 60` | Certificates expiring in the next N days |
 | `/compliance-report` | PKI compliance report — realms, policies, trust stores, health |
 | `/connection` | Show current MCP endpoint and API key configuration |
+| `/connection test` | Verify connectivity to the current endpoint |
+| `/connection change` | Reset credentials and switch to a new endpoint or key |
 | `/aws-ops <command>` | Run AWS CLI operations for NHI infrastructure |
 
 ### Skill
@@ -153,22 +155,21 @@ All commands accept `--region REGION` and `--profile PROFILE` flags.
 
 ### Connection
 
-Check which NHI MCP endpoint and API key the plugin is currently using:
+View, test, or change the current NHI MCP connection:
 
 ```
-/connection
+/connection              Show current endpoint and auth config
+/connection test         Verify connectivity to the current endpoint
+/connection change       Reset credentials and switch to a new endpoint or key
 ```
 
-Shows the endpoint URL, auth type, and default values from `.mcp.json`. To switch endpoints or update your service key:
+To change the connection, `/connection change` will clear the cached credentials from the Keychain. The next MCP call will prompt for the new endpoint URL and service key.
+
+You can also change manually:
 
 ```bash
-claude plugin configure nhi@nhi-claude-plugin
-```
-
-Or reset cached credentials and re-enter on next use:
-
-```bash
-claude mcp reset-inputs nhi
+claude mcp reset-inputs nhi                       # clear cached credentials
+claude plugin configure nhi@nhi-claude-plugin      # reconfigure plugin
 ```
 
 ### Agents
