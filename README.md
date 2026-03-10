@@ -134,7 +134,7 @@ Type any of these directly in Claude Code:
 
 ### AWS Operations
 
-Requires the AWS CLI to be installed and configured. Run via `/aws-ops` or ask Claude in natural language.
+Requires the AWS CLI to be installed and configured. Run via `/aws-ops` or ask Claude in natural language. Cross-platform: uses `aws-cli.sh` on macOS/Linux and `aws-cli.ps1` on Windows.
 
 ```
 /aws-ops whoami              Check current AWS identity
@@ -250,7 +250,8 @@ nhi-claude-plugin/
 │       │   └── nhi/
 │       │       └── SKILL.md
 │       ├── scripts/
-│       │   └── aws-cli.sh      AWS CLI dispatcher
+│       │   ├── aws-cli.sh      AWS CLI dispatcher (macOS/Linux)
+│       │   └── aws-cli.ps1     AWS CLI dispatcher (Windows)
 │       └── hooks/
 │           └── hooks.json      Warns before destructive operations
 ├── setup.sh                    Automated install + connectivity test

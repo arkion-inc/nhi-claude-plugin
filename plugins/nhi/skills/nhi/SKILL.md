@@ -32,7 +32,7 @@ Use `/nhi <action> [args]` or describe what you want in natural language.
 
 ### AWS Operations
 
-Run via `bash scripts/aws-cli.sh <command>` in the plugin directory, or ask Claude to run them.
+Run via `bash scripts/aws-cli.sh` (macOS/Linux) or `pwsh scripts/aws-cli.ps1` (Windows), or ask Claude to run them.
 
 | Action | Description | Script command |
 |--------|-------------|----------------|
