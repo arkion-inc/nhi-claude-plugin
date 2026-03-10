@@ -1,6 +1,6 @@
 # NHI Claude Plugin
 
-A [Claude Code](https://claude.ai/code) plugin for the NHI PKI platform — manage certificates, realms, issuing policies, and trust stores directly from your editor via MCP.
+A [Claude Code](https://claude.ai/code) plugin for the NHI PKI platform — manage certificates, realms, issuing policies, trust stores, and AWS infrastructure directly from your editor via MCP.
 
 ---
 
@@ -11,6 +11,7 @@ A [Claude Code](https://claude.ai/code) plugin for the NHI PKI platform — mana
 | [Claude Code](https://claude.ai/code) | ≥ 2.1 | `npm install -g @anthropic-ai/claude-code` |
 | [Git](https://git-scm.com) | any | `brew install git` |
 | Python 3 | ≥ 3.8 | pre-installed on macOS |
+| [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | ≥ 2.x | `brew install awscli` *(optional — for AWS operations)* |
 
 You will also need:
 - An NHI backend endpoint URL — `https://your-domain/mcp/<portal_id>`
@@ -106,6 +107,8 @@ Type any of these directly in Claude Code:
 | `/expiring-certs` | Certificates expiring in the next 30 days |
 | `/expiring-certs 60` | Certificates expiring in the next N days |
 | `/compliance-report` | PKI compliance report — realms, policies, trust stores, health |
+| `/connection` | Show current MCP endpoint and API key configuration |
+| `/aws-ops <command>` | Run AWS CLI operations for NHI infrastructure |
 
 ### Skill
 
@@ -125,6 +128,47 @@ Type any of these directly in Claude Code:
 /nhi policy <id>             Issuing policy details
 /nhi trust-stores            List all trust stores
 /nhi trust-store <id>        Trust store details + certificates
+```
+
+### AWS Operations
+
+Requires the AWS CLI to be installed and configured. Run via `/aws-ops` or ask Claude in natural language.
+
+```
+/aws-ops whoami              Check current AWS identity
+/aws-ops eks list            List EKS clusters
+/aws-ops eks status <name>   EKS cluster + nodes + pods
+/aws-ops rds list            List RDS instances
+/aws-ops rds status [id]     RDS instance details
+/aws-ops ecr list            List ECR repositories
+/aws-ops ecr images <repo>   Recent images in a repo
+/aws-ops s3 ls [bucket]      List S3 buckets or objects
+/aws-ops logs list [prefix]  CloudWatch log groups
+/aws-ops logs tail <group>   Tail recent logs
+/aws-ops infra               Full infrastructure summary
+/aws-ops help                Show all available commands
+```
+
+All commands accept `--region REGION` and `--profile PROFILE` flags.
+
+### Connection
+
+Check which NHI MCP endpoint and API key the plugin is currently using:
+
+```
+/connection
+```
+
+Shows the endpoint URL, auth type, and default values from `.mcp.json`. To switch endpoints or update your service key:
+
+```bash
+claude plugin configure nhi@nhi-claude-plugin
+```
+
+Or reset cached credentials and re-enter on next use:
+
+```bash
+claude mcp reset-inputs nhi
 ```
 
 ### Agents
@@ -147,6 +191,7 @@ Use the policy-checker agent to review all trust stores
 | Disable (keep installed) | `claude plugin disable nhi@nhi-claude-plugin` |
 | Re-enable | `claude plugin enable nhi@nhi-claude-plugin` |
 | Uninstall | `claude plugin uninstall nhi@nhi-claude-plugin` |
+| Reconfigure connection | `claude plugin configure nhi@nhi-claude-plugin` |
 | Reset cached credentials | `claude mcp reset-inputs nhi` |
 
 ---
@@ -194,17 +239,30 @@ nhi-claude-plugin/
 │       ├── commands/
 │       │   ├── cert-audit.md
 │       │   ├── expiring-certs.md
-│       │   └── compliance-report.md
+│       │   ├── compliance-report.md
+│       │   ├── connection.md
+│       │   └── aws-ops.md
 │       ├── agents/
 │       │   ├── cert-analyst.md
 │       │   └── policy-checker.md
 │       ├── skills/
 │       │   └── nhi/
 │       │       └── SKILL.md
+│       ├── scripts/
+│       │   └── aws-cli.sh      AWS CLI dispatcher
 │       └── hooks/
 │           └── hooks.json      Warns before destructive operations
-└── setup.sh                    Automated install + connectivity test
+├── setup.sh                    Automated install + connectivity test
+└── README.md
 ```
+
+---
+
+## Security
+
+This plugin has been scanned with [Cisco AI Defense Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) using all analyzers (static, bytecode, pipeline, behavioral, LLM) under **strict** policy.
+
+**Result: SAFE** — 0 critical, 0 high, 0 medium findings.
 
 ---
 
@@ -214,7 +272,7 @@ nhi-claude-plugin/
 Restart Claude Code. Plugin changes require a restart to take effect.
 
 **MCP connection refused**
-Ensure your NHI backend is running and the endpoint URL is reachable. Test with:
+Ensure your NHI backend is running and the endpoint URL is reachable. Use `/connection` to check your current config, or test manually:
 ```bash
 curl -s https://your-domain/mcp/your-portal-id \
   -H "Authorization: Bearer your-service-key" \
@@ -227,6 +285,9 @@ Reset the cached credentials and re-enter them on next use:
 ```bash
 claude mcp reset-inputs nhi
 ```
+
+**AWS commands not working**
+Ensure the AWS CLI is installed (`aws --version`) and configured with valid credentials (`aws sts get-caller-identity`).
 
 **Marketplace already registered error**
 Safe to ignore — it means the marketplace was registered in a previous install. The plugin will still install correctly.
