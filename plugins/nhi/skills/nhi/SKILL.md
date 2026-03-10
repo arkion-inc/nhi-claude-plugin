@@ -30,8 +30,29 @@ Use `/nhi <action> [args]` or describe what you want in natural language.
 | `trust-stores` | List all trust stores | `list_trust_stores` |
 | `trust-store <id>` | Trust store details + certs | `get_trust_store_details` + `list_trust_store_certificates` |
 
+### AWS Operations
+
+Run via `bash scripts/aws-cli.sh <command>` in the plugin directory, or ask Claude to run them.
+
+| Action | Description | Script command |
+|--------|-------------|----------------|
+| `aws whoami` | Current AWS identity | `aws-cli.sh whoami` |
+| `aws eks list` | List EKS clusters | `aws-cli.sh eks list` |
+| `aws eks status <cluster>` | EKS cluster + nodes + pods | `aws-cli.sh eks status <name>` |
+| `aws rds list` | List RDS instances | `aws-cli.sh rds list` |
+| `aws rds status [instance]` | RDS details | `aws-cli.sh rds status [id]` |
+| `aws ecr list` | List ECR repos | `aws-cli.sh ecr list` |
+| `aws ecr images <repo>` | Recent images | `aws-cli.sh ecr images <repo>` |
+| `aws s3 ls [bucket]` | List buckets/objects | `aws-cli.sh s3 ls [bucket]` |
+| `aws logs list [prefix]` | CloudWatch log groups | `aws-cli.sh logs list` |
+| `aws logs tail <group>` | Tail logs | `aws-cli.sh logs tail <group>` |
+| `aws infra` | Full infrastructure summary | `aws-cli.sh infra` |
+
+All commands accept `--region REGION` and `--profile PROFILE` flags.
+
 ## Notes
-- All operations go through the `nhi` MCP server.
+- Certificate operations go through the `nhi` MCP server.
+- AWS operations run via bash scripts using the local AWS CLI configuration.
 - For destructive operations (revoke, retire, rollback), always confirm with the user before calling the tool.
 - `history_id` is the certificate's unique identifier — use `list` to find it if you only have a name.
 - Revocation reasons:
