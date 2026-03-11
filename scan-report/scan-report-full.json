@@ -1,0 +1,108 @@
+{
+  "summary": {
+    "total_skills_scanned": 1,
+    "total_findings": 3,
+    "safe_skills": 1,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 2,
+      "info": 1
+    },
+    "timestamp": "2026-03-10T17:28:04.642827+00:00"
+  },
+  "results": [
+    {
+      "skill_name": "nhi",
+      "skill_path": "/Users/maclee/Downloads/nhi-main/nhi-claude-plugin/plugins/nhi/skills/nhi",
+      "is_safe": true,
+      "max_severity": "LOW",
+      "findings_count": 3,
+      "findings": [
+        {
+          "id": "llm_finding_nhi_0",
+          "rule_id": "LLM_SKILL_DISCOVERY_ABUSE",
+          "category": "skill_discovery_abuse",
+          "severity": "LOW",
+          "title": "Missing Optional Metadata in YAML Manifest",
+          "description": "The YAML manifest is missing optional fields such as 'description', 'license', 'compatibility', and 'allowed-tools'. While these are not required, their absence can lead to ambiguity about the skill's capabilities and restrictions.",
+          "file_path": "SKILL.md",
+          "line_number": null,
+          "snippet": "- description: (no description)\n- license: Not specified\n- compatibility: Not specified\n- allowed-tools: Not specified",
+          "remediation": "Consider adding these optional fields to provide clarity on the skill's purpose, licensing, compatibility, and tool usage restrictions.",
+          "analyzer": "llm",
+          "metadata": {
+            "model": "gpt-4o",
+            "aitech": "AITech-4.3",
+            "aitech_name": "Protocol Manipulation",
+            "aisubtech": "AISubtech-4.3.5",
+            "aisubtech_name": "Capability Inflation",
+            "scanner_category": "PROTOCOL MANIPULATION",
+            "meta_false_positive": false,
+            "meta_reviewed": true
+          }
+        },
+        {
+          "id": "SOCIAL_ENG_VAGUE_DESCRIPTION_65c01f6a51",
+          "rule_id": "SOCIAL_ENG_VAGUE_DESCRIPTION",
+          "category": "social_engineering",
+          "severity": "LOW",
+          "title": "Vague skill description",
+          "description": "Skill description is too short (16 chars). Provide detailed explanation.",
+          "file_path": "SKILL.md",
+          "line_number": null,
+          "snippet": null,
+          "remediation": "Provide a clear, detailed description of what the skill does and when to use it",
+          "analyzer": "static",
+          "metadata": {
+            "meta_false_positive": false,
+            "meta_reviewed": true
+          }
+        },
+        {
+          "id": "MANIFEST_MISSING_LICENSE_c5ae9be793",
+          "rule_id": "MANIFEST_MISSING_LICENSE",
+          "category": "policy_violation",
+          "severity": "INFO",
+          "title": "Skill does not specify a license",
+          "description": "Skill manifest does not include a 'license' field. Specifying a license helps users understand usage terms.",
+          "file_path": "SKILL.md",
+          "line_number": null,
+          "snippet": null,
+          "remediation": "Add 'license' field to SKILL.md frontmatter (e.g., MIT, Apache-2.0)",
+          "analyzer": "static",
+          "metadata": {
+            "meta_false_positive": false,
+            "meta_reviewed": true
+          }
+        }
+      ],
+      "scan_duration_seconds": 6.200865030288696,
+      "duration_ms": 6200,
+      "analyzers_used": [
+        "static_analyzer",
+        "bytecode",
+        "pipeline",
+        "behavioral_analyzer",
+        "llm_analyzer",
+        "meta_analyzer"
+      ],
+      "timestamp": "2026-03-10T17:28:10.845515+00:00",
+      "scan_metadata": {
+        "policy_name": "strict",
+        "policy_version": "1.0",
+        "policy_preset_base": "strict",
+        "policy_fingerprint_sha256": "7e571f3db6d7aa3d0c8a40e9ae8f8f6a0f0a721fe518e59f71943a11b418c91f",
+        "llm_overall_assessment": "The skill package lacks optional metadata in the YAML manifest, which could lead to ambiguity about its capabilities and restrictions. However, no critical security threats were identified in the provided content. The absence of script files and referenced files limits the scope of potential vulnerabilities.",
+        "llm_primary_threats": [
+          "AITech-4.3"
+        ],
+        "meta_risk_assessment": {
+          "risk_level": "UNKNOWN",
+          "summary": "Meta-analysis failed: litellm.AuthenticationError: AnthropicException - {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CYunzNySyAJPSvJVhF6zn\"}. Original findings preserved."
+        }
+      }
+    }
+  ]
+}
