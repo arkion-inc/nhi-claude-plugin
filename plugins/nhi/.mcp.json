@@ -13,8 +13,7 @@
       "id": "nhi_endpoint",
       "type": "promptString",
       "description": "NHI MCP endpoint URL (e.g. https://your-domain/mcp/<portal_id>)",
-      "default": "https://your-domain/mcp/your-portal-id",
-      "password": true
+      "default": "https://your-domain/mcp/your-portal-id"
     },
     {
       "id": "nhi_service_key",

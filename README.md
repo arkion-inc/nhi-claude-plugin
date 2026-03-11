@@ -168,8 +168,8 @@ To change the connection, `/connection change` will clear the cached credentials
 You can also change manually:
 
 ```bash
-claude mcp reset-inputs nhi                       # clear cached credentials
-claude plugin configure nhi@nhi-claude-plugin      # reconfigure plugin
+claude mcp remove nhi -s user                      # clear cached credentials
+claude mcp add-json nhi '{"type":"http","url":"${input:nhi_endpoint}","headers":{"Authorization":"Bearer ${input:nhi_service_key}"}}' --scope user  # re-register
 ```
 
 ### Agents
@@ -193,7 +193,7 @@ Use the policy-checker agent to review all trust stores
 | Re-enable | `claude plugin enable nhi@nhi-claude-plugin` |
 | Uninstall | `claude plugin uninstall nhi@nhi-claude-plugin` |
 | Reconfigure connection | `claude plugin configure nhi@nhi-claude-plugin` |
-| Reset cached credentials | `claude mcp reset-inputs nhi` |
+| Reset cached credentials | `claude mcp remove nhi -s user` then re-add (see `/connection change`) |
 
 ---
 
@@ -285,7 +285,8 @@ curl -s https://your-domain/mcp/your-portal-id \
 **Wrong endpoint or expired service key**
 Reset the cached credentials and re-enter them on next use:
 ```bash
-claude mcp reset-inputs nhi
+claude mcp remove nhi -s user
+claude mcp add-json nhi '{"type":"http","url":"${input:nhi_endpoint}","headers":{"Authorization":"Bearer ${input:nhi_service_key}"}}' --scope user
 ```
 
 **AWS commands not working**

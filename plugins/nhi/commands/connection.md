@@ -28,15 +28,14 @@ The user's request is: `$ARGUMENTS`
    - **Endpoint URL only** — change where the plugin connects
    - **Service key only** — rotate or update the API key
    - **Both** — new environment entirely
-3. Read the current MCP config from `.mcp.json` in the plugin directory, then run via Bash tool:
+3. Run via Bash tool — first remove, then re-add:
    ```
-   claude mcp remove nhi
+   claude mcp remove nhi -s user
    ```
-   followed by re-adding from the saved config:
    ```
-   claude mcp add-json nhi '<contents of .mcpServers.nhi from .mcp.json>' --scope project
+   claude mcp add-json nhi '{"type":"http","url":"${input:nhi_endpoint}","headers":{"Authorization":"Bearer ${input:nhi_service_key}"}}' --scope user
    ```
-   This removes the cached endpoint and service key from the Keychain and re-registers the server.
+   This clears the cached endpoint and service key and re-registers the server so the next MCP call will prompt for fresh credentials.
 4. Tell the user: "Credentials cleared. The next MCP call will prompt you for the new endpoint and service key. You can trigger this by running any NHI command, e.g. `/cert-audit`."
 
 ## If `$ARGUMENTS` is "test" — verify connectivity
