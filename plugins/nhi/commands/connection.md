@@ -28,20 +28,24 @@ The user's request is: `$ARGUMENTS`
    - **Endpoint URL only** — change where the plugin connects
    - **Service key only** — rotate or update the API key
    - **Both** — new environment entirely
-3. Run via Bash tool:
+3. Read the current MCP config from `.mcp.json` in the plugin directory, then run via Bash tool:
    ```
-   claude mcp reset-inputs nhi
+   claude mcp remove nhi
    ```
-   This clears the cached endpoint and service key from the Keychain.
+   followed by re-adding from the saved config:
+   ```
+   claude mcp add-json nhi '<contents of .mcpServers.nhi from .mcp.json>' --scope project
+   ```
+   This removes the cached endpoint and service key from the Keychain and re-registers the server.
 4. Tell the user: "Credentials cleared. The next MCP call will prompt you for the new endpoint and service key. You can trigger this by running any NHI command, e.g. `/cert-audit`."
 
 ## If `$ARGUMENTS` is "test" — verify connectivity
 
 1. Call `list_realms` via MCP to check if the connection is alive.
-2. If successful, report: "Connection OK — N realms found."
+2. If successful, report: "Connection validated and show the current endpoint where it gets connected to"
 3. If it fails, report: "Connection failed" and suggest running `/connection change` to reconfigure.
 
 ## Rules
 
 - Never display or attempt to resolve the actual service key value.
-- When resetting inputs, always confirm with the user before running `claude mcp reset-inputs`.
+- When resetting inputs, always confirm with the user before removing and re-adding the MCP server.
