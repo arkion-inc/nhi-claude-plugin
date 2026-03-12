@@ -5,3 +5,5 @@
 .env.*
 credentials
 *.log
+POLICY-AUDIT.md
+api-client.sh
