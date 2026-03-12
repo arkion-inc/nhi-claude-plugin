@@ -1,6 +1,6 @@
 # NHI Claude Plugin
 
-A [Claude Code](https://claude.ai/code) plugin for the NHI PKI platform — manage certificates, realms, issuing policies, trust stores, and AWS infrastructure directly from your editor via MCP.
+A [Claude Code](https://claude.ai/code) plugin for the NHI PKI platform — manage certificates, realms, issuing policies, and trust stores directly from your editor via MCP.
 
 ---
 
@@ -11,8 +11,6 @@ A [Claude Code](https://claude.ai/code) plugin for the NHI PKI platform — mana
 | [Claude Code](https://claude.ai/code) | ≥ 2.1 | `npm install -g @anthropic-ai/claude-code` |
 | [Git](https://git-scm.com) | any | `brew install git` |
 | Python 3 | ≥ 3.8 | pre-installed on macOS |
-| [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | ≥ 2.x | `brew install awscli` *(optional — for AWS operations)* |
-
 You will also need:
 - An NHI backend endpoint URL — `https://your-domain/mcp/<portal_id>`
 - An NHI service key for authentication
@@ -110,8 +108,6 @@ Type any of these directly in Claude Code:
 | `/connection` | Show current MCP endpoint and API key configuration |
 | `/connection test` | Verify connectivity to the current endpoint |
 | `/connection change` | Reset credentials and switch to a new endpoint or key |
-| `/aws-ops <command>` | Run AWS CLI operations for NHI infrastructure |
-
 ### Skill
 
 ```
@@ -131,27 +127,6 @@ Type any of these directly in Claude Code:
 /nhi trust-stores            List all trust stores
 /nhi trust-store <id>        Trust store details + certificates
 ```
-
-### AWS Operations
-
-Requires the AWS CLI to be installed and configured. Run via `/aws-ops` or ask Claude in natural language. Cross-platform: uses `aws-cli.sh` on macOS/Linux and `aws-cli.ps1` on Windows.
-
-```
-/aws-ops whoami              Check current AWS identity
-/aws-ops eks list            List EKS clusters
-/aws-ops eks status <name>   EKS cluster + nodes + pods
-/aws-ops rds list            List RDS instances
-/aws-ops rds status [id]     RDS instance details
-/aws-ops ecr list            List ECR repositories
-/aws-ops ecr images <repo>   Recent images in a repo
-/aws-ops s3 ls [bucket]      List S3 buckets or objects
-/aws-ops logs list [prefix]  CloudWatch log groups
-/aws-ops logs tail <group>   Tail recent logs
-/aws-ops infra               Full infrastructure summary
-/aws-ops help                Show all available commands
-```
-
-All commands accept `--region REGION` and `--profile PROFILE` flags.
 
 ### Connection
 
@@ -242,7 +217,6 @@ nhi-claude-plugin/
 │       │   ├── expiring-certs.md
 │       │   ├── compliance-report.md
 │       │   ├── connection.md
-│       │   └── aws-ops.md
 │       ├── agents/
 │       │   ├── cert-analyst.md
 │       │   └── policy-checker.md
@@ -250,8 +224,8 @@ nhi-claude-plugin/
 │       │   └── nhi/
 │       │       └── SKILL.md
 │       ├── scripts/
-│       │   ├── aws-cli.sh      AWS CLI dispatcher (macOS/Linux)
-│       │   └── aws-cli.ps1     AWS CLI dispatcher (Windows)
+│       │   ├── credential-store.sh   Credential store (macOS/Linux)
+│       │   └── credential-store.ps1  Credential store (Windows)
 │       └── hooks/
 │           └── hooks.json      Warns before destructive operations
 ├── setup.sh                    Automated install + connectivity test
@@ -288,9 +262,6 @@ Reset the cached credentials and re-enter them on next use:
 claude mcp remove nhi -s user
 claude mcp add-json nhi '{"type":"http","url":"${input:nhi_endpoint}","headers":{"Authorization":"Bearer ${input:nhi_service_key}"}}' --scope user
 ```
-
-**AWS commands not working**
-Ensure the AWS CLI is installed (`aws --version`) and configured with valid credentials (`aws sts get-caller-identity`).
 
 **Marketplace already registered error**
 Safe to ignore — it means the marketplace was registered in a previous install. The plugin will still install correctly.

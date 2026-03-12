@@ -82,11 +82,9 @@ fi
 # ── Step 5: Verify ────────────────────────────────────────────────────────────
 echo -e "\n${BOLD}Step 5 — Verify installation${RESET}"
 
-INSTALLED_CACHE="$CACHE/$MARKETPLACE_NAME/$PLUGIN_NAME"
-
-if [[ -d "$INSTALLED_CACHE" ]]; then
-  VERSION=$(ls "$INSTALLED_CACHE" | head -1)
-  PLUGIN_DIR="$INSTALLED_CACHE/$VERSION"
+if [[ -d "$PLUGIN_CACHE" ]]; then
+  VERSION=$(ls "$PLUGIN_CACHE" | head -1)
+  PLUGIN_DIR="$PLUGIN_CACHE/$VERSION"
 
   [[ -f "$PLUGIN_DIR/.claude-plugin/plugin.json" ]] \
     && success "plugin.json     found" \
@@ -112,7 +110,7 @@ if [[ -d "$INSTALLED_CACHE" ]]; then
     && success "hooks.json      found" \
     || warn    "hooks.json      missing"
 else
-  die "Plugin cache not found at $INSTALLED_CACHE"
+  die "Plugin cache not found at $PLUGIN_CACHE"
 fi
 
 # ── Step 6: Test MCP endpoint ─────────────────────────────────────────────────
@@ -195,7 +193,7 @@ echo -e "${BOLD}  Commands${RESET}"
 echo -e "  ${CYAN}/cert-audit${RESET}            full certificate inventory"
 echo -e "  ${CYAN}/expiring-certs [N]${RESET}    certs expiring in N days (default 30)"
 echo -e "  ${CYAN}/compliance-report${RESET}     full PKI compliance report"
-echo -e "  ${CYAN}/nhi <action>${RESET}          certificate & infrastructure skill"
+echo -e "  ${CYAN}/nhi <action>${RESET}          certificate & PKI skill"
 echo -e "  ${CYAN}/connection${RESET}            check/test/switch MCP connections"
 echo ""
 echo -e "${BOLD}  Plugin management${RESET}"
