@@ -18,7 +18,7 @@ Use `/nhi <action> [args]` or describe what you want in natural language.
 | `revoke <id>` | Revoke a certificate | `revoke_certificate` |
 | `retire <id>` | Retire a certificate | `retire_certificate` |
 | `rollback <id> <version>` | Roll back to a previous version | `rollback_certificate` |
-| `export <id> <format>` | Export (pem/der/pkcs7/pkcs12) | `export_certificate` |
+| `export <id> <format>` | Export (der/pkcs7) — saved to file, not echoed | `export_certificate` |
 
 ### Infrastructure
 | Action | Description | Key MCP Tool |
@@ -44,6 +44,7 @@ Use `/connection` to view, test, or change the current NHI MCP connection.
 - Certificate operations go through the `nhi` MCP server.
 - For destructive operations (revoke, retire, rollback), always confirm with the user before calling the tool.
 - `history_id` is the certificate's unique identifier — use `list` to find it if you only have a name.
+- Supported export formats: `der`, `pkcs7`. Always write to a file and confirm the path — do not echo raw bytes.
 - Revocation reasons:
   - `UNSPECIFIED`
   - `KEY_COMPROMISE`
