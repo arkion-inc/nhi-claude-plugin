@@ -265,3 +265,14 @@ claude mcp add-json nhi '{"type":"http","url":"${input:nhi_endpoint}","headers":
 
 **Marketplace already registered error**
 Safe to ignore — it means the marketplace was registered in a previous install. The plugin will still install correctly.
+
+---
+
+## License
+
+This project is dual-licensed. You may use it under either:
+
+- **[GNU General Public License v3.0](LICENSE)** — for open-source and community use (copyleft: modifications must remain open source)
+- **[Apache License 2.0](LICENSE-APACHE)** — for commercial and partnership use (permissive: modifications may remain proprietary)
+
+For Anthropic partnership integrations, Claude marketplace distribution, and enterprise deployments, the Apache 2.0 license applies.

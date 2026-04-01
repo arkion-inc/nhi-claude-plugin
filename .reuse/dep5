@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: nhi-claude-plugin
+Upstream-Contact: Aeyrix Inc.
+Source: https://github.com/Aeyrix-Inc/nhi-claude-plugin
+
+Files: *
+Copyright: 2024-2026 Aeyrix Inc.
+License: GPL-3.0-or-later OR Apache-2.0
