@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail   # -e omitted intentionally; we handle errors manually
 
-REPO_URL="https://github.com/Aeyrix-Inc/nhi-claude-plugin"
+REPO_URL="https://github.com/arkion-inc/nhi-claude-plugin"
 PLUGIN_NAME="nhi"
 MARKETPLACE_NAME="nhi-claude-plugin"
 DEFAULT_INSTALL_DIR="$HOME/nhi-claude-plugin"

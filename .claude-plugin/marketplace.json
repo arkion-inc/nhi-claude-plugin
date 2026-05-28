@@ -3,7 +3,7 @@
   "name": "nhi-claude-plugin",
   "description": "NHI Certificate Management Claude Code Plugin",
   "owner": {
-    "name": "Aeyrix-Inc"
+    "name": "arkion-inc"
   },
   "plugins": [
     {
@@ -11,7 +11,7 @@
       "description": "NHI Certificate Management — interact with your NHI via MCP",
       "source": "./plugins/nhi",
       "category": "development",
-      "homepage": "https://github.com/Aeyrix-Inc/nhi-claude-plugin"
+      "homepage": "https://github.com/arkion-inc/nhi-claude-plugin"
     }
   ]
 }

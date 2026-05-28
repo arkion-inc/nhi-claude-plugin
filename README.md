@@ -22,7 +22,7 @@ You will also need:
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/Aeyrix-Inc/nhi-claude-plugin ~/nhi-claude-plugin
+git clone https://github.com/arkion-inc/nhi-claude-plugin ~/nhi-claude-plugin
 ```
 
 > You can clone to any directory. The path used here (`~/nhi-claude-plugin`) is the default.
