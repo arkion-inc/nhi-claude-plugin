@@ -1,9 +1,14 @@
+---
+name: nhi
+description: Manage NHI certificates, realms, issuing policies, trust stores, and SPIFFE identities through the NHI MCP server.
+---
+
 # NHI Skill
 
 Manage NHI certificates and PKI infrastructure using the NHI MCP server.
 
 ## Trigger
-Use `/nhi <action> [args]` or describe what you want in natural language.
+Use `/nhi:nhi <action> [args]` or describe what you want in natural language.
 
 ## Actions
 
@@ -65,13 +70,7 @@ The provisioning lifecycle + PEM downloads were previously REST-only; **as of pl
 
 ### Connection
 
-Use `/connection` to view, test, or change the current NHI MCP connection.
-
-| Action | Description |
-|--------|-------------|
-| `/connection` | Show current endpoint URL, auth type, and defaults from `.mcp.json` |
-| `/connection test` | Verify connectivity by calling `list_realms` via MCP |
-| `/connection change` | Reset cached credentials and switch to a new endpoint or key |
+Use `/nhi:connection` to find the connection status in `/mcp`, `/nhi:connection test` to test the connection with a read-only realm listing, or `/nhi:connection change` for instructions to update the endpoint and service key in Claude Code's plugin configuration dialog.
 
 ## Notes
 - Certificate operations go through the `nhi` MCP server.

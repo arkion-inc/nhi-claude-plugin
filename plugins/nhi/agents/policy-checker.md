@@ -1,4 +1,5 @@
 ---
+name: policy-checker
 description: PKI policy and infrastructure reviewer — inspect realms, issuing policies, and trust stores.
 ---
 

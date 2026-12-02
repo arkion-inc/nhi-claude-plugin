@@ -1,4 +1,5 @@
 ---
+name: cert-analyst
 description: Certificate lifecycle analyst — look up, inspect, and manage individual certificates.
 ---
 

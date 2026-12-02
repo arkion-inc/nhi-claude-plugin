@@ -2,18 +2,20 @@
 
 A [Claude Code](https://claude.ai/code) plugin for the NHI PKI platform — manage certificates, realms, issuing policies, and trust stores directly from your editor via MCP.
 
+See the [plugin README](plugins/nhi/README.md) for connection setup, usage, and privacy information.
+
 ---
 
 ## Requirements
 
 | Tool | Version | Install |
 |------|---------|---------|
-| [Claude Code](https://claude.ai/code) | ≥ 2.1 | `npm install -g @anthropic-ai/claude-code` |
+| [Claude Code](https://claude.ai/code) | ≥ 2.1.281 | `npm install -g @anthropic-ai/claude-code` |
 | [Git](https://git-scm.com) | any | `brew install git` |
-| Python 3 | ≥ 3.8 | pre-installed on macOS |
+
 You will also need:
-- An NHI backend endpoint URL — `https://your-domain/mcp/<portal_id>`
-- An NHI service key for authentication
+- The full HTTPS MCP endpoint URL from **Configure MCP** in your NHI portal
+- A service key issued for that portal, with the permissions you need
 
 ---
 
@@ -66,7 +68,7 @@ claude plugin list
 Expected output:
 ```
 ❯ nhi@nhi-claude-plugin
-    Version: 1.0.1
+    Version: 1.2.2
     Scope:   user
     Status:  ✔ enabled
 ```
@@ -81,15 +83,9 @@ Start Claude Code in any project:
 claude
 ```
 
-The first time an NHI tool is called, Claude Code will prompt for credentials — **once only**, then both values are saved to your macOS Keychain:
+Enter the HTTPS MCP endpoint and service key when Claude Code prompts you. If the dialog does not open, go to **Installed** in `/plugin`, select NHI, and choose **Configure options**. Claude Code masks the service key and stores it in its secure credential store. It sends the key as a bearer header to the configured endpoint. Use the URL copied from your NHI portal.
 
-```
-NHI MCP endpoint URL (e.g. https://your-domain/mcp/<portal_id>)
-> https://your-domain/mcp/your-portal-id
-
-NHI service key for authentication
-> ••••••••••••••••••••••••••••••••  (input is masked)
-```
+Run `/reload-plugins` and check the server with `/mcp` or `/nhi:connection test`.
 
 ---
 
@@ -105,9 +101,9 @@ Type any of these directly in Claude Code:
 | `/expiring-certs` | Certificates expiring in the next 30 days |
 | `/expiring-certs 60` | Certificates expiring in the next N days |
 | `/compliance-report` | PKI compliance report — realms, policies, trust stores, health |
-| `/connection` | Show current MCP endpoint and API key configuration |
-| `/connection test` | Verify connectivity to the current endpoint |
-| `/connection change` | Reset credentials and switch to a new endpoint or key |
+| `/nhi:connection` | Find the NHI server status in `/mcp` |
+| `/nhi:connection test` | Test the connection with a read-only realm listing |
+| `/nhi:connection change` | Find the configuration dialog to update the endpoint or service key |
 ### Skill
 
 ```
@@ -130,22 +126,9 @@ Type any of these directly in Claude Code:
 
 ### Connection
 
-View, test, or change the current NHI MCP connection:
+Use `/mcp` to view connection status and `/nhi:connection test` to verify the connection. To change the endpoint or rotate the key, go to **Installed** in `/plugin`, select NHI, and choose **Configure options**. After saving, run `/reload-plugins`.
 
-```
-/connection              Show current endpoint and auth config
-/connection test         Verify connectivity to the current endpoint
-/connection change       Reset credentials and switch to a new endpoint or key
-```
-
-To change the connection, `/connection change` will clear the cached credentials from the Keychain. The next MCP call will prompt for the new endpoint URL and service key.
-
-You can also change manually:
-
-```bash
-claude mcp remove nhi -s user                      # clear cached credentials
-claude mcp add-json nhi '{"type":"http","url":"${input:nhi_endpoint}","headers":{"Authorization":"Bearer ${input:nhi_service_key}"}}' --scope user  # re-register
-```
+When upgrading from 1.2.1 or earlier, enter both values again in **Configure options**. If you previously added a standalone NHI MCP server, remove that older entry from its original scope after verifying the plugin connection.
 
 ### Agents
 
@@ -167,8 +150,7 @@ Use the policy-checker agent to review all trust stores
 | Disable (keep installed) | `claude plugin disable nhi@nhi-claude-plugin` |
 | Re-enable | `claude plugin enable nhi@nhi-claude-plugin` |
 | Uninstall | `claude plugin uninstall nhi@nhi-claude-plugin` |
-| Reconfigure connection | `claude plugin configure nhi@nhi-claude-plugin` |
-| Reset cached credentials | `claude mcp remove nhi -s user` then re-add (see `/connection change`) |
+| Reconfigure connection | In `/plugin`, select **Installed**, NHI, then **Configure options** |
 
 ---
 
@@ -187,7 +169,7 @@ Restart Claude Code to apply the update.
 
 ## Automated Setup
 
-An interactive setup script is included that runs all steps above and tests your MCP connection:
+The setup script installs the plugin. Configure and test the connection in Claude Code after setup:
 
 ```bash
 bash ~/nhi-claude-plugin/setup.sh
@@ -211,7 +193,7 @@ nhi-claude-plugin/
 │   └── nhi/
 │       ├── .claude-plugin/
 │       │   └── plugin.json     Plugin metadata
-│       ├── .mcp.json           MCP server config (endpoint + service key inputs)
+│       ├── .mcp.json           MCP server config with plugin option references
 │       ├── commands/
 │       │   ├── cert-audit.md
 │       │   ├── expiring-certs.md
@@ -223,12 +205,9 @@ nhi-claude-plugin/
 │       ├── skills/
 │       │   └── nhi/
 │       │       └── SKILL.md
-│       ├── scripts/
-│       │   ├── credential-store.sh   Credential store (macOS/Linux)
-│       │   └── credential-store.ps1  Credential store (Windows)
 │       └── hooks/
 │           └── hooks.json      Warns before destructive operations
-├── setup.sh                    Automated install + connectivity test
+├── setup.sh                    Automated install
 └── README.md
 ```
 
@@ -248,20 +227,11 @@ This plugin has been scanned with [Cisco AI Defense Skill Scanner](https://githu
 Restart Claude Code. Plugin changes require a restart to take effect.
 
 **MCP connection refused**
-Ensure your NHI backend is running and the endpoint URL is reachable. Use `/connection` to check your current config, or test manually:
-```bash
-curl -s https://your-domain/mcp/your-portal-id \
-  -H "Authorization: Bearer your-service-key" \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"1.0"}},"id":1}'
-```
+Check the HTTPS URL in **Configure options** against the one in your NHI portal, then use `/nhi:connection fix` to check for connectivity or authentication errors.
 
 **Wrong endpoint or expired service key**
-Reset the cached credentials and re-enter them on next use:
-```bash
-claude mcp remove nhi -s user
-claude mcp add-json nhi '{"type":"http","url":"${input:nhi_endpoint}","headers":{"Authorization":"Bearer ${input:nhi_service_key}"}}' --scope user
-```
+
+Update the values in **Configure options**, run `/reload-plugins`, and retry `/nhi:connection test`.
 
 **Marketplace already registered error**
 Safe to ignore — it means the marketplace was registered in a previous install. The plugin will still install correctly.
