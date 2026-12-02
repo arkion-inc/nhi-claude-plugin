@@ -1,17 +1,10 @@
 ---
-description: List certificates expiring within N days (default 30). Pass a number to override, e.g. /expiring-certs 60.
+description: List active certificates expiring within a configurable number of days. Defaults to 30 days.
+argument-hint: "[days]"
 ---
 
-The user may optionally pass a number of days as an argument (e.g. `$ARGUMENTS`). Default to 30 days if not provided.
+Use a positive integer from `$ARGUMENTS` as the number of days, or 30 when omitted. Ask for a valid value if the input is invalid.
 
-Use the `nhi` MCP server:
+Use `list_certificates` from the MCP server bundled with this plugin. Request `mode: current`, `limit: 100`, and `offset: 0`. Increase `offset` by each page's returned row count until the reported `count` is reached or the server returns an empty page. If a page fails, mark the results as partial.
 
-1. Call `list_certificates` (paginate until all certificates are fetched).
-2. Filter to certificates whose `not_after` date is within the next N days from today AND whose status is not already `revoked` or `retired`.
-3. Sort ascending by `not_after` (soonest expiring first).
-4. Print a markdown table:
-   | Name | Common Name | Status | Realm | Expires | Days Left |
-5. If no certificates are expiring in that window, say so clearly.
-6. End with: "Found X certificate(s) expiring within N days."
-
-Only use MCP tools — do not call HTTP endpoints directly.
+Include certificates with `status: Active` and an `expires_at` after now and within the requested window. Exclude records with `expiry_status: Disabled`. Sort by `expires_at` and show Name, Common Name, Realm (`realm_name`), Expiration, and Days Left. State how many records met the filter. Report an empty result only after a successful search.

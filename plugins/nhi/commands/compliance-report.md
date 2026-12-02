@@ -1,19 +1,10 @@
 ---
-description: Generate a PKI compliance report covering realms, issuing policies, trust stores, and certificate health.
+description: Summarize certificate health, realms, issuing policies, and trust store coverage available to the NHI service account.
 ---
 
-Use the `nhi` MCP server to produce a structured compliance report.
+Use the MCP server bundled with this plugin to produce a read-only PKI inventory report.
 
-1. **Inventory** — call `list_realms`, `list_issuing_policies`, `list_trust_stores`, and `list_certificates` (paginate) to collect total counts for each.
-2. **Certificate health** — group certificates by status (active / expired / revoked / retired). Flag any active certificates past their `not_after` date, and any with no associated issuing policy.
-3. **Trust store coverage** — for each trust store call `list_trust_store_certificates` and record the certificate count.
-4. **Output** — print a markdown report with these sections:
-   - `# NHI Compliance Report` with today's date
-   - Summary table (Metric / Count)
-   - Certificate Status Breakdown
-   - Realms
-   - Issuing Policies
-   - Trust Stores
-   - Action Items — any findings that need attention (expired certs, empty trust stores, etc.)
-
-Only use MCP tools — do not call HTTP endpoints directly.
+1. Call the available `list_realms`, `list_issuing_policies`, `list_trust_stores`, and `list_certificates` tools. Use `limit: 100` and `offset: 0`, and `mode: current` for certificates. Advance offsets by the number of rows returned until each list reaches its `count` or returns an empty page.
+2. Summarize certificate lifecycle `status` and report expiry using `expires_at` and `expiry_status`. For certificates without an `issuing_policy_name`, distinguish externally managed records using `management_mode` before flagging any issue.
+3. For each trust store, call `list_trust_store_certificates` with its `trust_store_id` and `limit: 1`. Use the returned `count` to identify empty stores.
+4. Report the scope, totals, certificate health, realms, issuing policies, and trust store coverage, followed by findings. Mark any sections affected by a missing tool, permission denial, or failed page as unavailable or partial. The report covers data visible to the account.

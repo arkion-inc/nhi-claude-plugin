@@ -15,7 +15,8 @@ See the [plugin README](plugins/nhi/README.md) for connection setup, usage, and 
 
 You will also need:
 - The full HTTPS MCP endpoint URL from **Configure MCP** in your NHI portal
-- A service key issued for that portal, with the permissions you need
+- A service account token issued for that portal with the required permissions
+- **Allow MCP Access** enabled for the tenant in NHI
 
 ---
 
@@ -83,7 +84,7 @@ Start Claude Code in any project:
 claude
 ```
 
-Enter the HTTPS MCP endpoint and service key when Claude Code prompts you. If the dialog does not open, go to **Installed** in `/plugin`, select NHI, and choose **Configure options**. Claude Code masks the service key and stores it in its secure credential store. It sends the key as a bearer header to the configured endpoint. Use the URL copied from your NHI portal.
+Enter the HTTPS MCP endpoint and service account token when Claude Code prompts you. If the dialog does not open, go to **Installed** in `/plugin`, select NHI, and choose **Configure options**. Claude Code masks the token and stores it in its secure credential store. It sends it as a bearer header to the configured endpoint. Use the URL copied from your NHI portal.
 
 Run `/reload-plugins` and check the server with `/mcp` or `/nhi:connection test`.
 
@@ -97,36 +98,37 @@ Type any of these directly in Claude Code:
 
 | Command | Description |
 |---------|-------------|
-| `/cert-audit` | Full certificate inventory — status, realm, expiry |
-| `/expiring-certs` | Certificates expiring in the next 30 days |
-| `/expiring-certs 60` | Certificates expiring in the next N days |
-| `/compliance-report` | PKI compliance report — realms, policies, trust stores, health |
+| `/nhi:cert-audit` | Full certificate inventory — status, realm, expiry |
+| `/nhi:expiring-certs` | Certificates expiring in the next 30 days |
+| `/nhi:expiring-certs 60` | Certificates expiring in the next N days |
+| `/nhi:compliance-report` | PKI compliance report — realms, policies, trust stores, health |
 | `/nhi:connection` | Find the NHI server status in `/mcp` |
-| `/nhi:connection test` | Test the connection with a read-only realm listing |
-| `/nhi:connection change` | Find the configuration dialog to update the endpoint or service key |
+| `/nhi:connection test` | Test the connection with an available read-only list tool |
+| `/nhi:connection change` | Find the configuration dialog to update the endpoint or service account token |
+| `/nhi:spiffe-setup` | Check Realm SPIFFE status and find the setup steps in the NHI portal |
 ### Skill
 
 ```
-/nhi list                    List all certificates
-/nhi show <history_id>       Full certificate details
-/nhi request                 Issue a new certificate (guided)
-/nhi renew <history_id>      Renew a certificate
-/nhi reissue <history_id>    Reissue with a new key
-/nhi revoke <history_id>     Revoke a certificate
-/nhi retire <history_id>     Retire a certificate
-/nhi rollback <id> <version> Roll back to a previous version
-/nhi export <id> <format>    Export (pem / der / pkcs7 / pkcs12)
-/nhi realms                  List all realms
-/nhi realm <id>              Realm details + policies
-/nhi policies                List all issuing policies
-/nhi policy <id>             Issuing policy details
-/nhi trust-stores            List all trust stores
-/nhi trust-store <id>        Trust store details + certificates
+/nhi:nhi list
+/nhi:nhi show <history_id>
+/nhi:nhi request
+/nhi:nhi renew <history_id>
+/nhi:nhi reissue <history_id>
+/nhi:nhi revoke <history_id>
+/nhi:nhi retire <history_id>
+/nhi:nhi rollback <history_id> <target_version_no>
+/nhi:nhi export <certificate_version_id> <der|pkcs7>
+/nhi:nhi realms
+/nhi:nhi realm <realm_id>
+/nhi:nhi policies
+/nhi:nhi policy <issuing_policy_id>
+/nhi:nhi trust-stores
+/nhi:nhi trust-store <trust_store_id>
 ```
 
 ### Connection
 
-Use `/mcp` to view connection status and `/nhi:connection test` to verify the connection. To change the endpoint or rotate the key, go to **Installed** in `/plugin`, select NHI, and choose **Configure options**. After saving, run `/reload-plugins`.
+Use `/mcp` to view connection status and `/nhi:connection test` to verify the connection. To change the endpoint or rotate the token, go to **Installed** in `/plugin`, select NHI, and choose **Configure options**. After saving, run `/reload-plugins`.
 
 When upgrading from 1.2.1 or earlier, enter both values again in **Configure options**. If you previously added a standalone NHI MCP server, remove that older entry from its original scope after verifying the plugin connection.
 
@@ -202,11 +204,10 @@ nhi-claude-plugin/
 │       ├── agents/
 │       │   ├── cert-analyst.md
 │       │   └── policy-checker.md
-│       ├── skills/
-│       │   └── nhi/
-│       │       └── SKILL.md
-│       └── hooks/
-│           └── hooks.json      Warns before destructive operations
+│       ├── README.md           Plugin setup, usage, and privacy
+│       └── skills/
+│           └── nhi/
+│               └── SKILL.md
 ├── setup.sh                    Automated install
 └── README.md
 ```
@@ -229,7 +230,7 @@ Restart Claude Code. Plugin changes require a restart to take effect.
 **MCP connection refused**
 Check the HTTPS URL in **Configure options** against the one in your NHI portal, then use `/nhi:connection fix` to check for connectivity or authentication errors.
 
-**Wrong endpoint or expired service key**
+**Wrong endpoint or expired service account token**
 
 Update the values in **Configure options**, run `/reload-plugins`, and retry `/nhi:connection test`.
 

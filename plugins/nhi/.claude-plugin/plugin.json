@@ -14,8 +14,8 @@
     },
     "nhi_service_key": {
       "type": "string",
-      "title": "NHI service key",
-      "description": "Enter a service account key issued for this NHI portal.",
+      "title": "NHI service account token",
+      "description": "Enter a service account token generated in this NHI portal.",
       "required": true,
       "sensitive": true
     }
