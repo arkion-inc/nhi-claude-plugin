@@ -2,24 +2,10 @@
   "mcpServers": {
     "nhi": {
       "type": "http",
-      "url": "${input:nhi_endpoint}",
+      "url": "${user_config.nhi_endpoint}",
       "headers": {
-        "Authorization": "Bearer ${input:nhi_service_key}"
+        "Authorization": "Bearer ${user_config.nhi_service_key}"
       }
     }
-  },
-  "inputs": [
-    {
-      "id": "nhi_endpoint",
-      "type": "promptString",
-      "description": "NHI MCP endpoint URL (e.g. https://your-domain/mcp/<portal_id>)",
-      "default": "https://your-domain/mcp/your-portal-id"
-    },
-    {
-      "id": "nhi_service_key",
-      "type": "promptString",
-      "description": "NHI service key for authentication",
-      "password": true
-    }
-  ]
+  }
 }

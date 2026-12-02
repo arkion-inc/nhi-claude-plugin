@@ -1,16 +1,9 @@
 ---
-description: Audit all certificates — list every cert with its current status, realm, and expiry.
+description: Audit the current certificates accessible to the NHI service account.
 ---
 
-Use the `nhi` MCP server to run a full certificate audit:
+Use `list_certificates` from the MCP server bundled with this plugin. Request `mode: current`, `limit: 100`, and `offset: 0`. Increase `offset` by each page's returned row count until the reported `count` is reached or the server returns an empty page. If a page fails, mark the audit as partial.
 
-1. Call `list_certificates` (paginate with limit=100 until all are fetched).
-2. For each certificate, note: `name`, `common_name`, `status`, `realm`, `not_after` (expiry), `issuing_policy`.
-3. Group results into a markdown table with columns:
-   | Name | Common Name | Status | Realm | Expires | Policy |
-4. After the table, print a summary:
-   - Total certificates
-   - Count per status (active / expired / revoked / retired)
-   - Any certificates that expired in the past (highlight as ⚠️)
+Show a table with `name`, `common_name`, `status`, `realm_name`, `expires_at`, and `issuing_policy_name`. Summarize the returned lifecycle statuses. Use `expiry_status` to flag expired or disabled certificates, including active certificates whose expiry is already in the past.
 
-Only use the MCP tools available — do not call any HTTP endpoints directly.
+Keep the audit within the permissions of this account. Report missing tools or unavailable data explicitly.

@@ -1,8 +1,25 @@
 {
   "name": "nhi",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "NHI Certificate Management — interact with your NHI via MCP",
   "author": {
     "name": "arkion-inc"
-  }
+  },
+  "userConfig": {
+    "nhi_endpoint": {
+      "type": "string",
+      "title": "NHI MCP endpoint",
+      "description": "Paste the full HTTPS MCP URL from your NHI portal, for example https://pki.example.com/mcp/t-your-tenant.",
+      "required": true
+    },
+    "nhi_service_key": {
+      "type": "string",
+      "title": "NHI service account token",
+      "description": "Enter a service account token generated in this NHI portal.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://arkion.ai/privacy"
 }
