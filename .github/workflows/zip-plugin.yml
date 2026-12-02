@@ -14,18 +14,18 @@ jobs:
 
       - name: Zip plugin
         run: |
-          cd plugins
-          zip -r nhi.zip nhi/ -x "nhi/*.zip"
+          git archive --format=zip --prefix=nhi/ --output=nhi.zip HEAD \
+            -- .claude-plugin .mcp.json LICENSE README.md agents commands skills
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: nhi-plugin
-          path: plugins/nhi.zip
+          path: nhi.zip
 
       - name: Create release from version
         run: |
-          VERSION=$(jq -r .version plugins/nhi/.claude-plugin/plugin.json)
+          VERSION=$(jq -r .version .claude-plugin/plugin.json)
           TAG="v${VERSION}"
 
           # Delete existing tag/release if it exists
@@ -33,7 +33,7 @@ jobs:
           git push origin :"$TAG" 2>/dev/null || true
 
           # Create new release with the zip
-          gh release create "$TAG" plugins/nhi.zip \
+          gh release create "$TAG" nhi.zip \
             --title "NHI Plugin $TAG" \
             --notes "NHI Claude Plugin $TAG" \
             --latest

@@ -1,6 +1,6 @@
 {
   "name": "nhi",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "NHI Certificate Management — interact with your NHI via MCP",
   "author": {
     "name": "arkion-inc"
