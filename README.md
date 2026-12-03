@@ -2,14 +2,7 @@ The NHI plugin connects Claude Code to your Arkion NHI portal for certificate li
 
 ## Install
 
-To run the current plugin in a Claude Code session, clone the repository and load its root:
-
-```bash
-git clone https://github.com/arkion-inc/nhi-claude-plugin.git
-claude --plugin-dir ./nhi-claude-plugin
-```
-
-You can also download `nhi.zip` from [GitHub Releases](https://github.com/arkion-inc/nhi-claude-plugin/releases) and pass it to `claude --plugin-dir`. The final version distributed through the previous GitHub marketplace layout is available at [v1.2.2](https://github.com/arkion-inc/nhi-claude-plugin/releases/tag/v1.2.2).
+For a local installation, use the NHI plugin package from [GitHub Releases](https://github.com/arkion-inc/nhi-claude-plugin/releases) and follow [Claude Code’s instructions for loading a plugin from a local archive](https://code.claude.com/docs/en/plugins/create#load-a-plugin-from-a-directory-or-zip).
 
 ## Connect to NHI
 
