@@ -1,6 +1,6 @@
 {
   "name": "nhi",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "NHI Certificate Management — interact with your NHI via MCP",
   "author": {
     "name": "arkion-inc"
@@ -30,5 +30,6 @@
         "Authorization": "Bearer ${user_config.nhi_service_key}"
       }
     }
-  }
+  },
+  "icon": "./.claude-plugin/icon.png"
 }

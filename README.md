@@ -24,6 +24,8 @@ When switching from the previous marketplace install, open the configuration dia
 
 ## Data and privacy
 
+The plugin consists of Markdown instructions and one remote Streamable HTTP MCP server declaration. Claude Code connects to the tenant HTTPS URL you enter.
+
 Claude Code sends the service account token as a bearer header and sends MCP tool requests to the endpoint you configure. Verify the HTTPS URL against your NHI portal before entering the token. Your NHI server enforces the service account's permissions. The plugin includes instructions for saving supported certificate exports to a local file when requested.
 
 [Arkion Privacy Policy](https://arkion.ai/privacy)
