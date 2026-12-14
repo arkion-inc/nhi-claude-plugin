@@ -5,7 +5,7 @@ description: Manage NHI certificates, realms, issuing policies, trust stores, an
 
 # NHI Skill
 
-Use the MCP server bundled with this plugin. Only use tools advertised for the current connection. When a tool is unavailable or an operation is denied by the backend, explain the limitation and use the NHI portal for workflows that require it.
+Use the separately configured NHI MCP server for the intended tenant. If several NHI servers are available and the intended server is unclear, ask the user to choose before calling any tool. If no NHI server is available, explain that they need to configure one using the plugin README. Only use tools advertised for the current connection. When a tool is unavailable or an operation is denied by the backend, explain the limitation and use the NHI portal for workflows that require it.
 
 ## Trigger
 Use `/nhi:nhi <action> [args]` or describe what you want in natural language.
@@ -60,7 +60,7 @@ For attestor and federation changes, follow the live input schema and confirm th
 
 ### Connection
 
-Use `/nhi:connection` to find the connection status in `/mcp`, `/nhi:connection test` to test the connection with an available read-only list tool, or `/nhi:connection change` for instructions to update the endpoint and service key in Claude Code's plugin configuration dialog.
+Use `/nhi:connection` to find the connection status in `/mcp`, `/nhi:connection test` to test the connection with an available read-only list tool, or `/nhi:connection change` for instructions to update the endpoint and service key in the separately configured NHI connector.
 
 ## Notes
 

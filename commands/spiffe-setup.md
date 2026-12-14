@@ -4,7 +4,9 @@ argument-hint: "[status [realm_id]]"
 disable-model-invocation: true
 ---
 
-Use the MCP server bundled with this plugin. Interpret `$ARGUMENTS` as follows:
+Use the separately configured NHI MCP server for the intended tenant. If several NHI servers are available and the intended server is unclear, ask the user to choose before calling any tool. If no NHI server is available, explain that they need to configure one using the plugin README.
+
+Interpret `$ARGUMENTS` as follows:
 
 - With no arguments or with `status`, list the accessible realms using `list_realms`. Use `get_realm_spiffe_config` for the selected realm. If none is selected, show the available realm names and IDs and ask which one to inspect.
 - With `status <realm_id>`, call `get_realm_spiffe_config` with that `realm_id`. Report the configured `spiffe_trust_domain`, trust anchor (`spiffe_ca_id`), and intermediate (`intermediate_ca_id`). Report any missing values explicitly. The returned configuration alone does not establish issuance readiness.

@@ -1,24 +1,17 @@
-The NHI plugin connects Claude Code to your Arkion NHI portal for certificate lifecycle management and PKI reporting.
+The NHI plugin provides certificate lifecycle and PKI reporting workflows for Arkion NHI. To use NHI tools, connect your tenant separately in Claude before running the plugin’s commands.
 
 ## Install
 
 For a local installation, use the NHI plugin package from [GitHub Releases](https://github.com/arkion-inc/nhi-claude-plugin/releases) and follow [Claude Code’s instructions for loading a plugin from a local archive](https://code.claude.com/docs/en/plugins/create#load-a-plugin-from-a-directory-or-zip).
 
-## Supported apps
+## Connect to NHI
 
-The bundled connection uses a tenant URL and service account token entered through Claude Code's plugin configuration dialog. This connection is supported in Claude Code.
+1. Ask your NHI administrator to enable **Allow MCP Access** for your tenant. In the NHI portal, open **Configure MCP** and copy the full tenant HTTPS endpoint.
+2. In Claude Code, add the approved tenant endpoint as a remote HTTP MCP server. Follow the [Claude Code remote MCP setup guide](https://code.claude.com/docs/en/mcp#option-1-add-a-remote-http-server). In Claude Chat or Cowork, use the connector your organization provides or follow [Claude’s custom connector setup](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities#custom-connectors).
+3. Use the authentication method approved for that tenant. If it uses a service account token, use only the permissions you need and enter the credential through your approved MCP client configuration. Keep it out of conversations and shared repository files.
+4. Verify the connection in Claude’s connector controls. In Claude Code, use the MCP panel to check the server and its available tools, then run `/nhi:connection test`.
 
-For Claude chat and Cowork, your NHI administrator must provide a separately configured OAuth connector for your deployment. The connector must be submitted and paired with this plugin through Anthropic's directory before the paired directory experience is available. Chat skips a bundled MCP server whose URL contains a user configuration reference. Cowork skips a server when a referenced configuration option has no default. [Claude plugin support by app](https://claude.com/docs/plugins/platform-support#compare-component-support-by-app) · [Connector submission and pairing](https://claude.com/docs/directory/publish#submit-your-plugin-and-your-mcp-server-as-a-connector)
-
-## Connect in Claude Code
-
-1. Ask your NHI administrator to enable **Allow MCP Access** for your tenant. Copy the full HTTPS URL from **Configure MCP** in the NHI portal. It uses the path `/mcp/t-<tenant_id>` and Streamable HTTP.
-2. Obtain a service account token generated for that portal. Grant the service account only the required permissions. The backend advertises tools based on those permissions.
-3. In Claude Code, run `/plugin configure nhi` if the setup dialog has not already opened.
-4. Enter the endpoint and token in the dialog. Claude Code masks the token and stores it in its secure credential store.
-5. Run `/reload-plugins`. Use `/mcp` to see the server status, or `/nhi:connection test` to test the connection with an available read-only list tool.
-
-When switching from the previous marketplace install, open the configuration dialog and enter both values if prompted. To update the endpoint or rotate the token, use the same dialog and reload the plugin.
+If several NHI servers are connected, identify the tenant and server you want to use. The plugin uses the selected server for its tool calls. When upgrading from v1.2.7, set up the separate connection for your tenant. The [v1.2.7 GitHub release](https://github.com/arkion-inc/nhi-claude-plugin/releases/tag/v1.2.7) remains available for the previous bundled Claude Code setup.
 
 ## Use the plugin
 
@@ -40,7 +33,7 @@ If a tool is unavailable or an account lacks permission, the plugin reports the 
 
 ## Data and privacy
 
-The plugin includes Markdown instructions and one remote Streamable HTTP MCP server declaration. Claude Code sends the configured service account token as an authorization header to the tenant HTTPS endpoint you select. The NHI application applies the account's tenant permissions, performs the permitted operation, and returns its result.
+The plugin provides Markdown instructions. When you request an NHI operation, Claude uses your separately configured NHI server. The connector authenticates according to your client configuration. NHI applies the account's tenant permissions, performs the permitted operation, and returns the result.
 
 MCP requests contain the selected tool and its arguments, such as certificate or realm identifiers, search filters, and requested lifecycle changes. Tool responses can contain certificate subject fields, names, identifiers, lifecycle status, expiration dates, and PKI configuration. Claude receives those responses to answer your request. Subject fields and inventory names may contain personal or organization information.
 
