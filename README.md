@@ -8,10 +8,10 @@ For a local installation, use the NHI plugin package from [GitHub Releases](http
 
 1. Ask your NHI administrator to enable **Allow MCP Access** for your tenant. In the NHI portal, open **Configure MCP** and copy the full tenant HTTPS endpoint.
 2. In Claude Code, add the approved tenant endpoint as a remote HTTP MCP server. Follow the [Claude Code remote MCP setup guide](https://code.claude.com/docs/en/mcp#option-1-add-a-remote-http-server). In Claude Chat or Cowork, use the connector your organization provides or follow [Claude’s custom connector setup](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities#custom-connectors).
-3. Use the authentication method approved for that tenant. If it uses a service account token, use only the permissions you need and enter the credential through your approved MCP client configuration. Keep it out of conversations and shared repository files.
+3. Use the authentication method approved for that tenant. For an OAuth-enabled tenant connector, Claude discovers the sign-in settings from the endpoint and opens the NHI sign-in page. Sign in with your NHI account; the tools Claude receives match that account's NHI permissions. If the tenant uses a service account token instead, use only the permissions you need and enter the credential through your approved MCP client configuration. Keep credentials out of conversations and shared repository files.
 4. Verify the connection in Claude’s connector controls. In Claude Code, use the MCP panel to check the server and its available tools, then run `/nhi:connection test`.
 
-If several NHI servers are connected, identify the tenant and server you want to use. The plugin uses the selected server for its tool calls. When upgrading from v1.2.7, set up the separate connection for your tenant. The [v1.2.7 GitHub release](https://github.com/arkion-inc/nhi-claude-plugin/releases/tag/v1.2.7) remains available for the previous bundled Claude Code setup.
+If several NHI servers are connected, identify the tenant and server you want to use. The plugin uses the selected server for its tool calls. When upgrading from v1.2.7, set up the separate connection for your tenant. v1.2.9 needs no reconfiguration if you already use v1.2.8. The [v1.2.7 GitHub release](https://github.com/arkion-inc/nhi-claude-plugin/releases/tag/v1.2.7) remains available for the previous bundled Claude Code setup.
 
 ## Use the plugin
 
@@ -29,7 +29,7 @@ These requests use read-only tools and the data visible to the connected account
 - “Show active certificates expiring in the next 60 days, ordered by expiration.”
 - “Report the certificate count for each trust store and flag empty trust stores.”
 
-If a tool is unavailable or an account lacks permission, the plugin reports the affected data as unavailable or partial.
+If a tool is unavailable or an account lacks permission, the plugin reports the affected data as unavailable or partial. When NHI cannot complete a request, the error includes a support reference. Give that reference to your NHI administrator so they can find the matching diagnostic record.
 
 ## Data and privacy
 

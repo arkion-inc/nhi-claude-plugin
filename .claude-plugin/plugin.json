@@ -1,6 +1,6 @@
 {
   "name": "nhi",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "description": "NHI certificate lifecycle and PKI workflows for a separately configured Arkion connector.",
   "author": {
     "name": "arkion-inc"
